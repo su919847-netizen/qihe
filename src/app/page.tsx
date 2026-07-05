@@ -1,13 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  FileCheck2,
-  FilePenLine,
-  Menu,
-  Search,
-  X,
-} from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { useState } from "react";
 import { QiheLogo } from "@/components/brand";
 import { HomeIndicator, PhoneFrame, StatusBar } from "@/components/mobile-shell";
@@ -40,19 +34,9 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 gap-12 px-8">
-            <FeatureCard
-              href="/generate"
-              title="合同生成"
-              tint="blue"
-              icon={<FilePenLine size={28} />}
-            />
-            <FeatureCard
-              href="/review"
-              title="合同审查"
-              tint="green"
-              icon={<FileCheck2 size={28} />}
-            />
+          <div className="mt-16 grid grid-cols-2 gap-3">
+            <FeatureCard href="/generate" title="合同生成" tint="blue" />
+            <FeatureCard href="/review" title="合同审查" tint="green" />
           </div>
 
 
@@ -68,30 +52,58 @@ export default function Home() {
 function FeatureCard({
   href,
   title,
-  icon,
   tint,
 }: {
   href: string;
   title: string;
-  icon: React.ReactNode;
   tint: "blue" | "green";
 }) {
+  const iconSvg =
+    tint === "blue" ? (
+      <svg viewBox="0 0 64 64" fill="none" className="h-[42px] w-[42px]">
+        <rect x="14" y="8" width="36" height="48" rx="9" fill="url(#blueGrad)" />
+        <rect x="23" y="20" width="24" height="5" rx="2.5" fill="white" />
+        <rect x="23" y="32" width="14" height="5" rx="2.5" fill="white" />
+        <path d="M40 44L52 32L58 38L46 50L38 52L40 44Z" fill="url(#blueGrad)" stroke="white" strokeWidth="4" />
+        <defs>
+          <linearGradient id="blueGrad" x1="14" y1="8" x2="52" y2="58">
+            <stop stopColor="#3B82F6" />
+            <stop offset="1" stopColor="#1D4ED8" />
+          </linearGradient>
+        </defs>
+      </svg>
+    ) : (
+      <svg viewBox="0 0 64 64" fill="none" className="h-[42px] w-[42px]">
+        <rect x="14" y="8" width="36" height="48" rx="9" fill="url(#greenGrad)" />
+        <rect x="23" y="20" width="24" height="5" rx="2.5" fill="white" />
+        <rect x="23" y="32" width="14" height="5" rx="2.5" fill="white" />
+        <circle cx="44" cy="42" r="13" fill="url(#greenGrad)" stroke="white" strokeWidth="5" />
+        <path d="M53 51L60 58" stroke="url(#greenGrad)" strokeWidth="6" strokeLinecap="round" />
+        <defs>
+          <linearGradient id="greenGrad" x1="14" y1="8" x2="52" y2="58">
+            <stop stopColor="#34D399" />
+            <stop offset="1" stopColor="#10B981" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+
   return (
     <Link
       href={href}
-      className="flex aspect-square flex-col items-center justify-center rounded-[22px] border border-slate-200 bg-white text-slate-900 shadow-sm"
+      className="group flex flex-col items-center justify-center gap-[18px] rounded-[28px] border border-slate-200/90 bg-white py-5 shadow-[0_12px_30px_rgba(15,23,42,0.08)]"
     >
       <span
         className={cn(
-          "grid h-16 w-16 place-items-center rounded-full",
+          "flex h-[72px] w-[72px] items-center justify-center rounded-full transition-transform duration-200 group-hover:-translate-y-1 group-hover:scale-105",
           tint === "blue"
-            ? "bg-blue-50 text-[#2563EB] ring-1 ring-blue-200"
-            : "bg-emerald-50 text-[#34D399] ring-1 ring-emerald-200",
+            ? "bg-linear-to-br from-[#eef5ff] to-[#f8fbff]"
+            : "bg-linear-to-br from-[#eafff4] to-[#f8fffb]",
         )}
       >
-        {icon}
+        {iconSvg}
       </span>
-      <span className="mt-3 text-base font-semibold">{title}</span>
+      <span className="text-lg font-extrabold tracking-wide text-[#071024]">{title}</span>
     </Link>
   );
 }
