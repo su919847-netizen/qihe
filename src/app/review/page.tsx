@@ -263,7 +263,7 @@ function ReviewEntry({
   return (
     <>
       <StatusBar />
-      <TopNav />
+      <TopNav action="none" />
       <section className="flex flex-1 flex-col px-7 pt-14">
         <h1 className="text-center text-2xl font-bold text-slate-950">
           AI 合同审查

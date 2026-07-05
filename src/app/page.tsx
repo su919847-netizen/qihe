@@ -10,14 +10,12 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { QiheLogo } from "@/components/brand";
-import { PromptBox } from "@/components/chat";
 import { HomeIndicator, PhoneFrame, StatusBar } from "@/components/mobile-shell";
 import { historyItems } from "@/data/mock";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [prompt, setPrompt] = useState("");
 
   return (
     <PhoneFrame>
@@ -41,15 +39,6 @@ export default function Home() {
               AI 租房合同助手
             </p>
           </div>
-
-          <PromptBox
-            value={prompt}
-            onChange={setPrompt}
-            onSend={() => setPrompt("")}
-            multiline
-            placeholder={'输入你的租房合同需求，例如："帮我生成一份租房合同"'}
-            className="mt-14 border-slate-950 shadow-none"
-          />
 
           <div className="mt-16 grid grid-cols-2 gap-12 px-8">
             <FeatureCard
